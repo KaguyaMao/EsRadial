@@ -4,8 +4,8 @@ license="MIT"
 [[mods]]
 modId="esradial"
 version="${version}"
-displayName="EsRadial"
-description='''Reusable ApricityUI radial menus. Includes a default theme and replaceable renderer.'''
+displayName="EsRadial Core"
+description='''ES 系列统一共享基础底座与战术轮盘引擎（双端 SPI/事件/安全网络 + 客户端 UI 与轮盘）。'''
 displayTest="IGNORE_ALL_VERSION"
 [[dependencies.esradial]]
 modId="forge"
@@ -22,6 +22,6 @@ side="BOTH"
 [[dependencies.esradial]]
 modId="apricityui"
 mandatory=true
-versionRange="[1.2.6]"
+versionRange="[1.2.6,2.0)"
 ordering="AFTER"
 side="CLIENT"

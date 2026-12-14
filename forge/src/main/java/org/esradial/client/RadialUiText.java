@@ -3,6 +3,7 @@ package org.esradial.client;
 import com.sighs.apricityui.layout.Position;
 import com.sighs.apricityui.parser.Color;
 import com.sighs.apricityui.render.FontDrawer;
+import com.sighs.apricityui.render.ImageDrawer;
 import com.sighs.apricityui.style.Text;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -38,4 +39,14 @@ public final class RadialUiText {
         finally { FontDrawer.popDocumentPixelScale(); }
     }
     public static void beginFrame() { FontDrawer.drainCompletedRasters(); }
+
+    /**
+     * 立即冲刷 ApricityUI 延迟纹理批处理队列。
+     *
+     * <p>供在 {@code RenderGuiEvent.Post} 中直接调用 {@link #draw} 的 HUD（如 EsPoints 小地图坐标尺）使用，
+     * 使调用方无需直接依赖 ApricityUI 内部 API。</p>
+     */
+    public static void flushBatch() {
+        ImageDrawer.flushBatch();
+    }
 }
