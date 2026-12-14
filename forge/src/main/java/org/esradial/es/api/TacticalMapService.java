@@ -7,9 +7,9 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * 战术地图客户端渲染与交互 SPI，由 EsPoints 在客户端注册实现，供 Espetro 部署界面直接调用。
+ * 战术地图客户端渲染与交互 SPI，由 EsPoints 在客户端注册实现，供 Espetro 部署界面与战术 HUD 直接调用。
  *
- * <p>彻底取代原 {@code HcrTacticalMapBridge} 中 5 处断裂的字符串反射调用。</p>
+ * <p>彻底取代原 {@code HcrTacticalMapBridge} 与 {@code TacticalHud} 中的断裂反射调用。</p>
  */
 public interface TacticalMapService {
     /** 渲染嵌入式战术地图区域（用于 J 键统一部署界面）。 */
@@ -38,4 +38,42 @@ public interface TacticalMapService {
     /** 查取指定队友在地图上的简要状态文案（如网格号或阵亡/载具态）。 */
     @Nullable
     String rosterStatus(UUID playerId);
+
+    /** 查取指定队友在部署面板侧栏的整型状态码（0=默认/存活，1=倒地，2=载具内等）。 */
+    default int rosterStatusCode(UUID playerId) {
+        return 0;
+    }
+
+    /** 增大战术地图渲染范围（缩小视野缩放比）。 */
+    default void increaseRenderRange() {
+    }
+
+    /** 减小战术地图渲染范围（放大视野缩放比）。 */
+    default void decreaseRenderRange() {
+    }
+
+    /** 高亮当前选中的部署点坐标。 */
+    default void setSelectedDeploymentPoint(double worldX, double worldZ) {
+    }
+
+    /** 清除当前选中的部署点高亮。 */
+    default void clearSelectedDeploymentPoint() {
+    }
+
+    /** 隐藏 V 键小地图（打开全屏部署界面时调用）。 */
+    default void hideMinimap() {
+    }
+
+    /** 更新嵌入式地图的显示选项（如图层开关、图标缩放等）。 */
+    default void setDisplayOption(int optionIndex, double value) {
+    }
+
+    /** 绘制阵营旗帜纹理（未注册或无纹理时静默跳过）。 */
+    default void drawFactionFlag(GuiGraphics graphics, String path, int x, int y, int width, int height) {
+    }
+
+    /** 在罗盘条上叠加绘制战术标点方位图标。 */
+    default void renderCompassMarkers(GuiGraphics graphics, float headingDegrees,
+                                      int centerX, int halfWidth, int y) {
+    }
 }
